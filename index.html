@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقویم شیعه امیرالمومنین | دانلود برنامه اندروید</title>
+<meta name="description" content="تقویم شمسی، قمری و میلادی با مناسبت‌های شیعه، اوقات شرعی، اذان، قبله‌نما و ویجت. دانلود رایگان برای اندروید.">
+<meta name="theme-color" content="#0c211e">
+<link rel="icon" href="icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c211e;--bg2:#123c34;--card:#153f37;--line:#2a5c50;--gold:#cda24d;--gold2:#e3c581;--azure:#8fd4ce;--text:#f3ecd9;--dim:#a9c2ba}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;color:var(--text);background:radial-gradient(1200px 700px at 80% -10%,#1d5a4c55,transparent 60%),radial-gradient(900px 600px at 0% 40%,#cda24d12,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 45%);background-color:var(--bg);line-height:1.9;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 4px 14px #0007}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:24px 0 56px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.5;font-weight:800;color:var(--gold2)}
+.hero h1 span{display:block;color:var(--text);font-size:.55em;font-weight:500;margin-top:4px}
+.hero p{color:var(--dim);margin:16px 0 28px;font-size:17px;max-width:520px}
+.dl{display:inline-flex;align-items:center;gap:12px;padding:16px 34px;border-radius:18px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1d05;font-weight:800;font-size:20px;text-decoration:none;box-shadow:0 10px 30px #cda24d44,inset 0 1px 0 #fff6;transition:transform .15s,box-shadow .15s}
+.dl:hover{transform:translateY(-2px);box-shadow:0 14px 36px #cda24d66,inset 0 1px 0 #fff6}
+.dl:active{transform:translateY(1px)}
+.dl svg{width:26px;height:26px}
+.sub{margin-top:14px;font-size:13.5px;color:var(--dim);display:flex;gap:16px;flex-wrap:wrap}
+.sub b{color:var(--azure);font-weight:500}
+.phones{position:relative;height:540px;display:flex;justify-content:center;width:100%;min-width:0}
+.hero>div{min-width:0}
+.phone{position:absolute;width:236px;border-radius:30px;border:6px solid #07120f;background:#07120f;box-shadow:0 30px 60px #000a,0 0 0 1.5px #2a5c50;overflow:hidden}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.p1{height:500px;z-index:3;top:0}
+.p2{height:440px;left:-9%;top:50px;transform:rotate(-7deg);z-index:2;filter:brightness(.8)}
+.p3{height:440px;right:-9%;top:50px;transform:rotate(7deg);z-index:2;filter:brightness(.8)}
+h2{text-align:center;font-size:28px;color:var(--gold2);margin-bottom:8px}
+.lead{text-align:center;color:var(--dim);margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(180deg,#184940,var(--card));border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card .ic{font-size:30px;margin-bottom:6px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{font-size:14px;color:var(--dim);line-height:1.8}
+section{padding:36px 0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 22px 22px;position:relative}
+.step::before{counter-increment:s;content:counter(s,persian);position:absolute;top:-16px;right:20px;width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1d05;font-weight:800;display:grid;place-items:center}
+.step h3{margin-top:8px;font-size:16px}.step p{font-size:14px;color:var(--dim)}
+.cta{text-align:center;background:linear-gradient(180deg,#1b5246,#12362f);border:1px solid var(--line);border-radius:28px;padding:40px 20px;margin:20px 0 40px}
+.cta h2{margin-bottom:18px}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
+
+.stores{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.store{display:inline-flex;align-items:center;gap:12px;padding:8px 22px 8px 16px;border-radius:16px;background:linear-gradient(180deg,#1b5246,#143f37);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700;font-size:16px;transition:transform .15s,border-color .15s}
+.store:hover{transform:translateY(-2px);border-color:var(--gold)}
+.store img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:cover}
+.store small{display:block;font-weight:400;font-size:11.5px;color:var(--dim);line-height:1.4}
+.cta .stores{justify-content:center}
+.hero .stores{margin-top:14px}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:6px}
+ .hero .stores{justify-content:center}
+ .hero p{margin-inline:auto}.sub{justify-content:center}
+ .phones{order:-1;height:430px;overflow:hidden}.phone{width:190px}.p1{height:400px}.p2,.p3{height:350px;top:44px}
+ .grid,.steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){.store{flex:1 1 100%}.grid,.steps{grid-template-columns:1fr}.dl{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><img src="icon.webp" alt=""><span>تقویم شیعه امیرالمومنین</span></div></header>
+
+<div class="hero">
+  <div>
+    <h1>تقویم شیعه امیرالمومنین<span>شمسی، قمری و میلادی، همراه با مناسبت‌های اهل بیت علیهم‌السلام</span></h1>
+    <p>مناسبت‌های روز، اوقات شرعی و اذان، قبله‌نما، فازهای ماه و ویجت زیبا برای صفحه اصلی گوشی. رایگان و بدون تبلیغ.</p>
+    <a class="dl" id="dl" href="https://github.com/parsagames/amiralmomenin-calendar/raw/main/amiralmomenin-calendar-release.apk" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+      دانلود برنامه
+    </a>
+    <div class="stores">
+      <a class="store" href="https://myket.ir/app/com.parsagames.shiacalendar.amiralmomenin" rel="noopener"><img src="myket.webp" alt=""><span><small>دانلود از</small>مایکت</span></a>
+      <a class="store" href="https://cafebazaar.ir/app/com.parsagames.shiacalendar.amiralmomenin" rel="noopener"><img src="bazaar.webp" alt=""><span><small>دانلود از</small>بازار</span></a>
+    </div>
+    <div class="sub"><span><b>برای</b> گوشی‌های اندروید</span><span><b>فایل</b> APK</span></div>
+  </div>
+  <div class="phones">
+    <div class="phone p2"><img src="shot2.webp" alt="فازهای ماه"></div>
+    <div class="phone p3"><img src="shot3.webp" alt="توضیح مناسبت‌ها"></div>
+    <div class="phone p1"><img src="shot1.webp" alt="صفحه اصلی برنامه"></div>
+  </div>
+</div>
+
+<section>
+  <h2>امکانات برنامه</h2>
+  <p class="lead">هر چه برای مرور روزهای مذهبی لازم دارید، در یک برنامه</p>
+  <div class="grid">
+    <div class="card"><div class="ic">📅</div><h3>سه تقویم در یکی</h3><p>تاریخ شمسی، قمری و میلادی کنار هم، با کشیدن انگشت بین ماه‌ها جابه‌جا شوید.</p></div>
+    <div class="card"><div class="ic">🕌</div><h3>مناسبت‌های شیعه</h3><p>ولادت‌ها، شهادت‌ها و روزهای تاریخی همراه با توضیح از منابع معتبر و جستجوی مناسبت‌ها.</p></div>
+    <div class="card"><div class="ic">🔔</div><h3>اوقات شرعی و اذان</h3><p>زمان دقیق نماز برای شهر شما با اذان صبح، ظهر و مغرب.</p></div>
+    <div class="card"><div class="ic">🧭</div><h3>قبله‌نما</h3><p>جهت قبله با موقعیت دقیق شما.</p></div>
+    <div class="card"><div class="ic">🌙</div><h3>فازهای ماه</h3><p>شکل ماه برای هر روز تقویم، همراه با تاریخ قمری.</p></div>
+    <div class="card"><div class="ic">🧩</div><h3>ویجت و ۱۱ تم رنگی</h3><p>ویجت تقویم برای صفحه اصلی گوشی و تم‌های متنوع برای برنامه و اعلان.</p></div>
+    <div class="card"><div class="ic">📿</div><h3>ذکرشمار و ابجد</h3><p>ذکرشمار، رکعت‌شمار، نماز قضا و تبدیل کلمه به عدد ابجد.</p></div>
+    <div class="card"><div class="ic">📍</div><h3>هیئت‌ها و جلسات</h3><p>ثبت و دیدن محل هیئت‌ها و جلسات روی نقشه.</p></div>
+    <div class="card"><div class="ic">📖</div><h3>راهنمای تصویری</h3><p>راهنمای قدم‌به‌قدم داخل خود برنامه.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>نصب برنامه</h2>
+  <p class="lead">فقط سه قدم</p>
+  <div class="steps">
+    <div class="step"><h3>دانلود</h3><p>روی دکمه «دانلود برنامه» بزنید و فایل را ذخیره کنید.</p></div>
+    <div class="step"><h3>اجازه نصب</h3><p>اگر گوشی پرسید، اجازه نصب از این منبع را در تنظیمات فعال کنید.</p></div>
+    <div class="step"><h3>نصب و استفاده</h3><p>فایل دانلودشده را باز کنید، نصب را بزنید و برنامه را اجرا کنید.</p></div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>همین حالا نصب کنید</h2>
+  <a class="dl" href="https://github.com/parsagames/amiralmomenin-calendar/raw/main/amiralmomenin-calendar-release.apk" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+    دانلود برنامه
+  </a>
+  <div class="stores">
+  <a class="store" href="https://myket.ir/app/com.parsagames.shiacalendar.amiralmomenin" rel="noopener"><img src="myket.webp" alt=""><span><small>دانلود از</small>مایکت</span></a>
+  <a class="store" href="https://cafebazaar.ir/app/com.parsagames.shiacalendar.amiralmomenin" rel="noopener"><img src="bazaar.webp" alt=""><span><small>دانلود از</small>بازار</span></a>
+    </div>
+</div>
+<footer>تقویم شیعه امیرالمومنین</footer>
+</div>
+</body>
+</html>
