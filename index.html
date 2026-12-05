@@ -59,6 +59,26 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
 .hero .dl,.cta .dl{display:flex;width:100%;max-width:440px;justify-content:center}
 .cta .stores,.cta .dl{margin-inline:auto}
 .cta .dl{margin-bottom:0}
+
+.fb{background:linear-gradient(180deg,#184940,var(--card));border:1px solid var(--line);border-radius:24px;padding:26px;max-width:680px;margin:0 auto}
+.fb textarea{width:100%;min-height:140px;resize:vertical;background:#0e2a25;border:1px solid var(--line);border-radius:16px;color:var(--text);font:inherit;font-size:15px;padding:14px 16px;line-height:1.9;outline:none}
+.fb textarea:focus{border-color:var(--gold)}
+.fb .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.fb .cnt{font-size:12.5px;color:var(--dim)}
+.fb button{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;padding:12px 34px;border-radius:14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1d05;box-shadow:0 8px 22px #cda24d33}
+.fb button:disabled{opacity:.6;cursor:default}
+.fb .st{margin-top:12px;font-size:14px;min-height:24px}
+.fb .st.ok{color:#8fe3b0}.fb .st.err{color:#ff9d8a}
+.fb{position:relative}.fb .hp{position:absolute;top:0;right:0;opacity:0;height:1px;width:1px;pointer-events:none}
+
+.contact{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:980px;margin:0 auto}
+.ct{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:28px 14px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,#184940,var(--card));color:var(--text);text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.ct:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 18px 40px -18px var(--c)}
+.ct img{width:76px;height:76px;border-radius:22px;background:#fff;padding:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.ct b{font-size:1.05rem}
+.ct em{font-style:normal;font-size:.85rem;font-weight:700;padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:background .25s,color .25s}
+.ct:hover em{background:var(--c);color:#0d1018;border-color:transparent}
+.ct.rubika{--c:#8b5cf6}.ct.bale{--c:#17c38e}.ct.eitaa{--c:#f07c22}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr;text-align:center;padding-top:6px}
  .hero .stores,.hero .dl{margin-inline:auto}
@@ -66,6 +86,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
  .phones{order:-1;height:430px;overflow:hidden}.phone{width:190px}.p1{height:400px}.p2,.p3{height:350px;top:44px}
  .grid,.steps{grid-template-columns:1fr 1fr}
 }
+@media(max-width:700px){.contact{grid-template-columns:1fr 1fr;gap:10px}.ct{padding:20px 8px;border-radius:20px}.ct img{width:58px;height:58px;border-radius:17px}.ct em{font-size:.78rem;padding:5px 10px}}
 @media(max-width:520px){.store{font-size:14px;gap:8px;padding:12px 6px}.store img{width:30px;height:30px}.grid,.steps{grid-template-columns:1fr}.dl{width:100%;justify-content:center}}
 </style>
 </head>
@@ -120,6 +141,28 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
   </div>
 </section>
 
+<section id="contact">
+  <h2>راه‌های ارتباطی</h2>
+  <p class="lead">برای گزارش مشکل، پیشنهاد یا هر سؤالی با ما در ارتباط باشید</p>
+  <div class="contact">
+    <a class="ct rubika" data-app="rubika" target="_blank" rel="noopener"><img src="rubika.webp" alt=""><b>روبیکا</b><em>پیام در روبیکا</em></a>
+    <a class="ct bale" data-app="bale" target="_blank" rel="noopener"><img src="bale.webp" alt=""><b>بله</b><em>پیام در بله</em></a>
+    <a class="ct eitaa" data-app="eitaa" target="_blank" rel="noopener"><img src="eitaa.webp" alt=""><b>ایتا</b><em>پیام در ایتا</em></a>
+    <a class="ct eitaa" data-app="eitaaCh" target="_blank" rel="noopener"><img src="eitaa.webp" alt=""><b>کانال ما در ایتا</b><em>عضویت در کانال</em></a>
+  </div>
+</section>
+
+<section id="feedback">
+  <h2>انتقادات و پیشنهادات</h2>
+  <p class="lead">نظر شما به ما کمک می‌کند برنامه را بهتر کنیم</p>
+  <form class="fb" id="fbForm" autocomplete="off">
+    <textarea id="fbText" maxlength="1000" placeholder="نظر، انتقاد یا پیشنهاد خود را اینجا بنویسید..."></textarea>
+    <input class="hp" id="fbHp" type="text" tabindex="-1" aria-hidden="true">
+    <div class="row"><span class="cnt" id="fbCnt">۰ / ۱۰۰۰</span><button type="submit" id="fbBtn">ارسال</button></div>
+    <div class="st" id="fbSt" role="status"></div>
+  </form>
+</section>
+
 <div class="cta">
   <h2>همین حالا نصب کنید</h2>
   <a class="dl" href="https://github.com/parsagames/amiralmomenin-calendar/raw/main/amiralmomenin-calendar-release.apk" rel="noopener">
@@ -133,5 +176,45 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
 </div>
 <footer>تقویم شیعه امیرالمومنین</footer>
 </div>
+<script>
+(function(){
+  var URL_='https://chhsridbkvmqrkhzdszc.supabase.co',KEY_='sb_publishable_K94m9j_FD7izcGt_GwL32Q_TaVExJK0',CK='feedback_last_sent';
+  var $=function(i){return document.getElementById(i)};
+  function fa(n){return String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d]})}
+  var box=$('fbText'),cnt=$('fbCnt'),btn=$('fbBtn'),st=$('fbSt');
+  function say(m,c){st.textContent=m||'';st.className='st'+(c?' '+c:'')}
+  box.addEventListener('input',function(){cnt.textContent=fa(box.value.length)+' / '+fa(1000)});
+  $('fbForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if($('fbHp').value) return;
+    var t=box.value.trim();
+    if(t.length<3){say('لطفاً متن را کامل‌تر بنویسید.','err');return}
+    var last=0;try{last=parseInt(localStorage.getItem(CK)||'0',10)||0}catch(x){}
+    var w=30000-(Date.now()-last);
+    if(w>0){say('لطفاً '+fa(Math.ceil(w/1000))+' ثانیه دیگر دوباره تلاش کنید.','err');return}
+    btn.disabled=true;say('در حال ارسال...');
+    fetch(URL_+'/rest/v1/feedback',{method:'POST',headers:{'apikey':KEY_,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({text:('[از سایت] '+t).slice(0,1000)})})
+    .then(function(r){if(!r.ok)throw 0;try{localStorage.setItem(CK,String(Date.now()))}catch(x){}
+      box.value='';cnt.textContent=fa(0)+' / '+fa(1000);say('ممنون! پیام شما ارسال شد.','ok')})
+    .catch(function(){say('ارسال نشد. اتصال اینترنت را بررسی کنید و دوباره بزنید.','err')})
+    .then(function(){btn.disabled=false});
+  });
+})();
+</script>
+<script>
+(function(){
+  var C={rubika:{host:'rubika.ir',path:'KALB201GHASEM',pkg:'app.rbmain.a'},
+         bale:{host:'ble.ir',path:'kalb_201',pkg:'ir.nasim'},
+         eitaa:{host:'eitaa.com',path:'kalb201',pkg:'ir.eitaa.messenger'},
+         eitaaCh:{host:'eitaa.com',path:'joinchat/3683256155Ccaf8705397',pkg:'ir.eitaa.messenger'}};
+  var android=/android/i.test(navigator.userAgent);
+  document.querySelectorAll('.ct').forEach(function(a){
+    var c=C[a.getAttribute('data-app')],web='https://'+c.host+'/'+c.path;
+    a.href=android?'intent://'+c.host+'/'+c.path+'#Intent;scheme=https;package='+c.pkg+';S.browser_fallback_url='+encodeURIComponent(web)+';end':web;
+    if(android)a.removeAttribute('target');
+  });
+})();
+</script>
 </body>
 </html>
