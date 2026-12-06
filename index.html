@@ -87,18 +87,23 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
  .grid,.steps{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){.contact{grid-template-columns:1fr 1fr;gap:10px}.ct{padding:20px 8px;border-radius:20px}.ct img{width:58px;height:58px;border-radius:17px}.ct em{font-size:.78rem;padding:5px 10px}}
-@media(max-width:520px){.store{font-size:14px;gap:8px;padding:12px 6px}.store img{width:30px;height:30px}.grid,.steps{grid-template-columns:1fr}.dl{width:100%;justify-content:center}}
+@media(max-width:520px){.stats{gap:8px}.stat{padding:6px 12px;font-size:12.5px;gap:5px}.stat b{font-size:14px}.store{font-size:14px;gap:8px;padding:12px 6px}.store img{width:30px;height:30px}.grid,.steps{grid-template-columns:1fr}.dl{width:100%;justify-content:center}}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 0 6px}
+.stat{display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:#153f3799;border:1px solid var(--line);font-size:14px;color:var(--dim)}
+.stat b{color:var(--gold2);font-size:16px;font-weight:800}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div class="brand"><img src="icon.webp" alt=""><span>تقویم شیعه امیرالمومنین</span></div></header>
 
+<div class="stats" id="stats" hidden><div class="stat">تعداد دانلود مستقیم: <b id="stDl">۰</b></div><div class="stat">تعداد بازدید از سایت: <b id="stVisit">۰</b></div></div>
+
 <div class="hero">
   <div>
     <h1>تقویم شیعه امیرالمومنین<span>شمسی، قمری و میلادی، همراه با مناسبت‌های اهل بیت علیهم‌السلام</span></h1>
     <p>مناسبت‌های روز، اوقات شرعی و اذان، قبله‌نما، فازهای ماه و ویجت زیبا برای صفحه اصلی گوشی. رایگان و بدون تبلیغ.</p>
-    <a class="dl" id="dl" href="https://github.com/parsagames/amiralmomenin-calendar/raw/main/amiralmomenin-calendar-release.apk" rel="noopener">
+    <a class="dl" data-track="dl_apk" id="dl" href="https://github.com/parsagames/amiralmomenin-calendar/raw/main/amiralmomenin-calendar-release.apk" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
       دانلود برنامه
     </a>
@@ -165,7 +170,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
 
 <div class="cta">
   <h2>همین حالا نصب کنید</h2>
-  <a class="dl" href="https://github.com/parsagames/amiralmomenin-calendar/raw/main/amiralmomenin-calendar-release.apk" rel="noopener">
+  <a class="dl" data-track="dl_apk" href="https://github.com/parsagames/amiralmomenin-calendar/raw/main/amiralmomenin-calendar-release.apk" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
     دانلود برنامه
   </a>
@@ -214,6 +219,33 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
     a.href=android?'intent://'+c.host+'/'+c.path+'#Intent;scheme=https;package='+c.pkg+';S.browser_fallback_url='+encodeURIComponent(web)+';end':web;
     if(android)a.removeAttribute('target');
   });
+})();
+</script>
+<script>
+(function(){
+  var U='https://chhsridbkvmqrkhzdszc.supabase.co',K='sb_publishable_K94m9j_FD7izcGt_GwL32Q_TaVExJK0';
+  function send(ev){
+    try{fetch(U+'/rest/v1/rpc/track_event',{method:'POST',keepalive:true,headers:{'apikey':K,'Content-Type':'application/json'},body:JSON.stringify({p_event:ev})}).catch(function(){})}catch(x){}
+  }
+  try{var d=new Date().toISOString().slice(0,10);if(localStorage.getItem('visit_day')!==d){localStorage.setItem('visit_day',d);send('visit')}}catch(x){send('visit')}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-track]');
+    if(a)send(a.getAttribute('data-track'));
+  },true);
+})();
+</script>
+<script>
+(function(){
+  var U='https://chhsridbkvmqrkhzdszc.supabase.co',K='sb_publishable_K94m9j_FD7izcGt_GwL32Q_TaVExJK0';
+  function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d]}).replace(/\B(?=(?:[۰-۹]{3})+(?![۰-۹]))/g,'٬')}
+  setTimeout(function(){
+    fetch(U+'/rest/v1/rpc/get_site_stats',{method:'POST',headers:{'apikey':K,'Content-Type':'application/json'},body:'{}'})
+    .then(function(r){return r.json()}).then(function(j){
+      document.getElementById('stDl').textContent=fa(j.dl_apk||0);
+      document.getElementById('stVisit').textContent=fa(j.visit||0);
+      document.getElementById('stats').hidden=false;
+    }).catch(function(){});
+  },800);
 })();
 </script>
 </body>
