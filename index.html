@@ -224,10 +224,15 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
 <script>
 (function(){
   var U='https://chhsridbkvmqrkhzdszc.supabase.co',K='sb_publishable_K94m9j_FD7izcGt_GwL32Q_TaVExJK0';
-  function send(ev){
-    try{fetch(U+'/rest/v1/rpc/track_event',{method:'POST',keepalive:true,headers:{'apikey':K,'Content-Type':'application/json'},body:JSON.stringify({p_event:ev})}).catch(function(){})}catch(x){}
+  function send(ev,ok){
+    try{fetch(U+'/rest/v1/rpc/track_event',{method:'POST',keepalive:true,headers:{'apikey':K,'Content-Type':'application/json'},body:JSON.stringify({p_event:ev})}).then(function(r){if(r.ok&&ok)ok()}).catch(function(){})}catch(x){}
   }
-  try{var d=new Date().toISOString().slice(0,10);if(localStorage.getItem('visit_day')!==d){localStorage.setItem('visit_day',d);send('visit')}}catch(x){send('visit')}
+  var counted=false;
+  function once(){
+    if(counted)return;counted=true;send('visit');
+    ['pointerdown','touchstart','keydown'].forEach(function(t){document.removeEventListener(t,once,true)});
+  }
+  ['pointerdown','touchstart','keydown'].forEach(function(t){document.addEventListener(t,once,true)});
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('[data-track]');
     if(a)send(a.getAttribute('data-track'));
