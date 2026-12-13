@@ -52,6 +52,11 @@ section{padding:36px 0}
 .cta h2{margin-bottom:18px}
 footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
 
+.stats[hidden]{display:none}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 0 6px}
+.stat{display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:#153f3799;border:1px solid var(--line);font-size:14px;color:var(--dim)}
+.stat b{color:var(--gold2);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+
 .stores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px;max-width:440px}
 .store{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 12px;border-radius:18px;background:#1b3f37;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap;transition:transform .15s,border-color .15s}
 .store:hover{transform:translateY(-2px);border-color:var(--gold)}
@@ -88,9 +93,6 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
 }
 @media(max-width:700px){.contact{grid-template-columns:1fr 1fr;gap:10px}.ct{padding:20px 8px;border-radius:20px}.ct img{width:58px;height:58px;border-radius:17px}.ct em{font-size:.78rem;padding:5px 10px}}
 @media(max-width:520px){.stats{gap:8px}.stat{padding:6px 12px;font-size:12.5px;gap:5px}.stat b{font-size:14px}.store{font-size:14px;gap:8px;padding:12px 6px}.store img{width:30px;height:30px}.grid,.steps{grid-template-columns:1fr}.dl{width:100%;justify-content:center}}
-.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 0 6px}
-.stat{display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:#153f3799;border:1px solid var(--line);font-size:14px;color:var(--dim)}
-.stat b{color:var(--gold2);font-size:16px;font-weight:800}
 </style>
 </head>
 <body>
@@ -242,10 +244,10 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:10px 0 40px}
 <script>
 (function(){
   var U='https://chhsridbkvmqrkhzdszc.supabase.co',K='sb_publishable_K94m9j_FD7izcGt_GwL32Q_TaVExJK0';
-  function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d]}).replace(/\B(?=(?:[۰-۹]{3})+(?![۰-۹]))/g,'٬')}
+  function fa(n){return String(Math.max(0,parseInt(n,10)||0)).replace(/\B(?=(?:\d{3})+(?!\d))/g,',').replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d]}).replace(/,/g,'٬')}
   setTimeout(function(){
     fetch(U+'/rest/v1/rpc/get_site_stats',{method:'POST',headers:{'apikey':K,'Content-Type':'application/json'},body:'{}'})
-    .then(function(r){return r.json()}).then(function(j){
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
       document.getElementById('stDl').textContent=fa(j.dl_apk||0);
       document.getElementById('stVisit').textContent=fa(j.visit||0);
       document.getElementById('stats').hidden=false;
